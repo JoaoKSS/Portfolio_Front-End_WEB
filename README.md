@@ -28,8 +28,8 @@ Aplicação web estática e responsiva no estilo landing page, desenvolvida como
 - Cabeçalho Inteligente Flutuante (Smart Sticky Header): Comportamento adaptativo de rolagem que oculta a barra de navegação ao rolar para baixo e a reapresenta suavemente ao rolar para cima.
 - Alternância de Tema (Dark/Light Mode): Suporte completo a temas claro e escuro com persistência e detecção automática da preferência do sistema operacional.
 - Rastreamento Ativo de Seções (Scroll Spy): Destaque dinâmico e preciso do link correspondente no cabeçalho conforme a rolagem do usuário, incluindo detecção inteligente de final de página para a seção de contato.
-- Animações ao Scroll Nativas (Scroll Reveal): Efeito de revelação gradual e escalonamento em cascata.
-- Navegação Responsiva: Menu principal otimizado para dispositivos móveis com drawer vertical deslizante, desenvolvido em CSS puro.
+- Animações ao Scroll Nativas (Scroll Reveal): Efeito de revelação gradual e escalonamento em cascata, com ativação condicional via JavaScript (`js-reveal-enabled`) para manter o conteúdo visível caso scripts estejam desabilitados.
+- Navegação Responsiva: Menu principal otimizado para dispositivos móveis com drawer vertical deslizante em CSS puro e fechamento automático ao selecionar âncoras.
 - Tipografia e Espaçamentos: Uso de funções CSS, unidades relativas e dimensionamento adaptativo proporcional entre desktop e mobile.
 - Identidade Visual: Composição de layout com cards elevados, molduras com sobreposição calculada e badges de status com indicador visual.
 
@@ -54,10 +54,10 @@ As variáveis de design estão centralizadas em `css/base/variables.css`, defini
 
 ### 3. JavaScript Vanilla Orientado a Módulos Isolados
 O comportamento dinâmico é particionado em scripts com funções autoexecutáveis:
-- `header.js`: Gerenciamento do cabeçalho inteligente (ocultação/exibição na rolagem).
+- `header.js`: Gerenciamento do cabeçalho inteligente (ocultação/exibição na rolagem), mantendo-o visível quando o menu mobile está aberto.
 - `theme.js`: Gerenciamento da alternância e persistência de temas.
-- `smooth-scroll.js`: Rolagem suave programática e Scroll Spy que monitora os alvos da navegação.
-- `scroll-reveal.js`: Transições de entrada de elementos no viewport.
+- `smooth-scroll.js`: Rolagem suave programática, Scroll Spy, navegação por histórico/hash (`pushState`, `popstate` e carga inicial) e fechamento automático do menu mobile ao clicar em um link.
+- `scroll-reveal.js`: Transições de entrada de elementos no viewport via `IntersectionObserver`, com ativação progressiva (`.js-reveal-enabled`).
 - `footer.js`: Injeção dinâmica do ano vigente no rodapé.
 
 ---
